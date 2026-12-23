@@ -1,0 +1,35 @@
+:root{--ivory:#F2EFE8;--ink:#292929;--lilac:#BBA9CC;--deep:#6B5683;--muted:#5e5a57;--rule:#d6d1c7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.75 Spectral,Georgia,serif;overflow-wrap:break-word}
+a{color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:4px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:26px;overflow-x:auto;justify-content:safe center;white-space:nowrap;padding:14px 24px;background:var(--ivory);border-bottom:1px solid var(--rule);font:14px "Instrument Sans",sans-serif}
+nav a{text-decoration:none}
+.wrap{max-width:900px;margin:auto;padding:0 24px}
+h1,h2,h3{font-weight:300;line-height:1.2;margin:0}
+h1{font-size:clamp(2.6rem,9vw,5.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,6vw,2.8rem);margin-bottom:32px}
+h3{font-size:1.5rem}
+p{margin:0 0 16px}
+header{padding:72px 0 88px}
+.portrait{display:block;width:min(260px,70%);aspect-ratio:4/5;object-fit:cover;margin:0 0 32px auto;box-shadow:-16px 16px 0 var(--lilac)}
+.opening{font-style:italic;font-size:1.5rem;line-height:1.5;max-width:600px;margin-top:24px}
+.small,.chapter{font:13px/1.6 "Instrument Sans",sans-serif;color:var(--muted)}
+.chapter{letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+section{padding:72px 0;border-top:1px solid var(--rule);scroll-margin-top:48px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 40px;margin-bottom:24px}
+.label{font-style:italic;color:var(--deep);text-align:right}
+.timeline{border-left:1px solid var(--ink);padding-left:28px}
+.entry{position:relative;margin-bottom:48px}
+.entry::before{content:"";position:absolute;left:-35px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--lilac)}
+summary{cursor:pointer;font-style:italic;color:var(--deep);padding:8px 0}
+img.photo{display:block;max-width:100%;margin:14px 0}
+.project{padding:28px 0;border-top:1px solid var(--rule)}
+.project:nth-child(even){margin-left:12%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.cards article{border-top:4px solid var(--lilac);padding-top:14px}
+.future{font-weight:300;font-style:italic;font-size:1.6rem;line-height:1.5}
+footer{padding:80px 0;border-top:1px solid var(--ink)}
+.sign{font:400 4.5rem/1.2 "Mrs Saint Delafield",cursive}
+@media (max-width:600px){.row{grid-template-columns:1fr}.label{text-align:left}.project:nth-child(even){margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

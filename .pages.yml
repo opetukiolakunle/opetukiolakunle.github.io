@@ -1,0 +1,78 @@
+media:
+  - name: images
+    label: Images
+    input: media/images
+    output: /media/images
+    categories: [image]
+  - name: docs
+    label: Documents
+    input: media/docs
+    output: /media/docs
+    extensions: [pdf]
+
+content:
+  - name: site
+    label: About me
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: signature, label: Signature, type: string }
+      - { name: portrait, label: Portrait, type: image }
+      - { name: opening, label: Opening line, type: text }
+      - { name: intro, label: Short intro, type: text }
+      - name: story
+        label: My story
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Margin label, type: string }
+          - { name: text, label: Text, type: text }
+      - { name: future, label: Where I am going, type: text }
+      - { name: email, label: Email, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: cv, label: CV, type: file, options: { media: docs } }
+  - name: timeline
+    label: Turning points
+    type: file
+    path: data/timeline.json
+    format: json
+    list: true
+    fields:
+      - { name: date, label: Date, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: reflection, label: Reflection, type: text }
+      - { name: image, label: Photo, type: image }
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: role, label: My role, type: string }
+      - { name: text, label: Description, type: text }
+      - { name: image, label: Picture, type: image }
+      - { name: link, label: Link, type: string }
+  - name: beyond
+    label: Beyond the CV
+    type: file
+    path: data/beyond.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: image, label: Photo, type: image }
+  - name: record
+    label: Certifications, awards, skills
+    type: file
+    path: data/record.json
+    format: json
+    list: true
+    fields:
+      - { name: group, label: Group, type: string }
+      - { name: items, label: Items, type: string, list: true }
