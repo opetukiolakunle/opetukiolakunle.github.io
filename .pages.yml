@@ -35,30 +35,27 @@ content:
       - { name: contact_intro, label: Contact introduction, type: text }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: cv, label: CV, type: file, options: { media: docs } }
-  - name: timeline
-    label: Experience timeline
+  - name: research
+    label: Research experience
     type: file
-    path: data/timeline.json
-    format: json
-    list: true
-    fields:
-      - { name: date, label: Date, type: string }
-      - { name: title, label: Title, type: string }
-      - { name: summary, label: Summary, type: text }
-      - { name: reflection, label: Reflection, type: text }
-      - { name: image, label: Photo, type: image }
-  - name: projects
-    label: Experience projects
-    type: file
-    path: data/projects.json
+    path: data/research.json
     format: json
     list: true
     fields:
       - { name: title, label: Title, type: string }
-      - { name: role, label: My role, type: string }
-      - { name: text, label: Description, type: text }
-      - { name: image, label: Picture, type: image }
-      - { name: link, label: Link, type: string }
+      - { name: authors, label: Authors, type: text }
+      - { name: status, label: Publication status, type: string }
+      - { name: text, label: Summary, type: text }
+      - { name: image, label: Figure or map, type: image, options: { media: images } }
+  - name: work
+    label: Work experience
+    type: file
+    path: data/work.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: points, label: Points, type: string, list: true }
   - name: beyond
     label: Side quests
     type: file

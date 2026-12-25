@@ -24,10 +24,9 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
 
 (async () => {
   try {
-    let [site, timeline, projects, beyond, record] =
-      await Promise.all(["site", "timeline", "projects", "beyond", "record"].map(load));
+    let [site, research, work, beyond, record] =
+      await Promise.all(["site", "research", "work", "beyond", "record"].map(load));
     site.story = site.story.filter(x => x.text);
-    projects = projects.filter(x => x.title);
     beyond = beyond.filter(x => x.text || x.image);
 
     const hero = el("h1");
@@ -39,11 +38,14 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
     const row = (label, text) => box("div", "row", el("div", label, "label"), box("div", "", ...text.split("\n\n").map(t => el("p", t))));
     slot("about").append(...site.story.map(x => row(x.label, x.text)));
     if (site.future) slot("about").append(row("Where next.", site.future));
-    slot("experience").append(...timeline.map(t => box("article", "entry",
-      el("div", t.date, "small"), el("h3", t.title), el("p", t.summary), photo(t.image, t.title),
-      t.reflection && box("details", "", el("summary", "What I took from it"), el("p", t.reflection)))));
-    slot("experience", 1).append(...projects.map(p => box("article", "project",
-      el("h3", p.title), el("p", p.role, "small"), el("p", p.text), photo(p.image, p.title), p.link && link(p.link, "See the work"))));
+    slot("experience").className = "track";
+    slot("experience").append(
+      el("h3", "Research experience", "part"),
+      ...research.map(r => box("article", "item", el("h4", r.title),
+        el("p", r.authors + " (" + r.status + ").", "small"), el("p", r.text), photo(r.image, r.title))),
+      el("h3", "Work experience", "part"),
+      el("p", "Some of my practical experience includes:"),
+      ...work.map(w => box("article", "item", el("h4", w.title), box("ul", "", ...(w.points || []).map(t => el("li", t))))));
     const isSkills = r => r.group.toLowerCase() === "skills";
     slot("certifications").append(...record.filter(r => !isSkills(r)).map(r =>
       box("div", "row", el("div", r.group, "label"), box("div", "", ...r.items.map(i => el("p", i))))));
@@ -57,6 +59,7 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
     foot.append(el("h2", "Write to me."), ...(site.contact_intro || "").split("\n\n").map(t => el("p", t)),
       box("div", "links", line(site.email, site.email && "mailto:" + site.email),
         line(site.linkedin && site.linkedin.replace(/^https?:\/\/(www\.)?/, ""), site.linkedin), line(site.x && site.x.replace(/^https?:\/\/(www\.)?/, ""), site.x), line("View my CV", site.cv && src(site.cv))),
+      document.getElementById("wall"),
       el("p", "Thank you for reading.", "thanks"), el("div", site.signature, "sign"));
     follow();
   } catch (e) {

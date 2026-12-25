@@ -1,0 +1,9 @@
+[
+  {
+    "title": "GIS Mapping of Fertility Status of Soil in a Selected Swamp Rice Farm in Akure, Southwestern Nigeria",
+    "authors": "Opetuki, O. G., Fasinmirin, J. T., Ogunjirin, B. M., Odusanwo, A. S., David, F. O., Olalandu, O. O., Olayinka, O., Olorunbukunmi, S. G., & Adewunmi, O. J.",
+    "status": "Manuscript submitted to Agricultural Engineering International: CIGR Journal",
+    "text": "This study investigated the spatial variability of soil fertility across a 19.47-hectare swamp rice farm in Akure, Southwestern Nigeria, to support site-specific soil management. Forty GPS-referenced soil samples were collected at a depth of 0–10 cm and analysed for six soil fertility indicators: pH, nitrogen, phosphorus, potassium, organic carbon and organic matter. A weighted Soil Fertility Index was developed, and Inverse Distance Weighting (IDW) interpolation was performed using ArcGIS to identify five soil management zones. Results indicated that approximately 87% of the farm had moderate-or-better fertility, while 2.5 hectares were identified as priority areas for nutrient correction.",
+    "image": ""
+  }
+]

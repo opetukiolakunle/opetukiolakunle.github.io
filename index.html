@@ -18,14 +18,22 @@
   <header id="top"></header>
   <main>
     <section id="about"><h2>About.</h2><div></div></section>
-    <section id="experience"><h2>Experience.</h2><div class=timeline></div><div></div></section>
+    <section id="experience"><h2>Experience.</h2><div></div></section>
     <section id="certifications"><h2>Certifications.</h2><div></div></section>
     <section id="quests"><h2>Side quests.</h2><div></div></section>
     <section id="skills"><h2>Skills.</h2><div></div></section>
   </main>
   <footer id="contact"></footer>
+    <div id="wall"><div class="board"><canvas aria-label="Drawing area"></canvas>
+        <div class="zoom"><button type="button" data-act="out" aria-label="Zoom out">−</button><span data-zoom>100%</span><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Fit</button></div>
+      </div>
+      <div class="tools-row"><button type="button" class="dot" data-color="#292929" style="--c:#292929" aria-label="Charcoal" aria-pressed="true"></button><button type="button" class="dot" data-color="#8E6BB8" style="--c:#8E6BB8" aria-label="Lilac" aria-pressed="false"></button><button type="button" class="dot" data-color="#E0702F" style="--c:#E0702F" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-color="#2E9E57" style="--c:#2E9E57" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" data-color="#2F6FD6" style="--c:#2F6FD6" aria-label="Blue" aria-pressed="false"></button><button type="button" data-act="width">Thin</button><button type="button" data-act="move" aria-pressed="false">Move</button></div>
+      <div class="tools-row"><button type="button" data-act="undo">Undo</button><button type="button" data-act="clear">Clear</button><button type="button" data-act="leave" class="primary">Leave it here</button></div>
+      <p class="small wall-note" role="status">Pinch to zoom, and drag with two fingers to look around.</p>
+    </div>
 </div>
 <noscript><p>Please turn on JavaScript to read this site.</p></noscript>
 <script src="script.js"></script>
+<script src="doodle.js"></script>
 </body>
 </html>
