@@ -29,12 +29,14 @@ content:
         fields:
           - { name: label, label: Margin label, type: string }
           - { name: text, label: Text, type: text }
-      - { name: future, label: Where I am going, type: text }
+      - { name: future, label: Where next, type: text }
       - { name: email, label: Email, type: string }
+      - { name: x, label: X link, type: string }
+      - { name: contact_intro, label: Contact introduction, type: text }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: cv, label: CV, type: file, options: { media: docs } }
   - name: timeline
-    label: Turning points
+    label: Experience timeline
     type: file
     path: data/timeline.json
     format: json
@@ -46,7 +48,7 @@ content:
       - { name: reflection, label: Reflection, type: text }
       - { name: image, label: Photo, type: image }
   - name: projects
-    label: Projects
+    label: Experience projects
     type: file
     path: data/projects.json
     format: json
@@ -58,7 +60,7 @@ content:
       - { name: image, label: Picture, type: image }
       - { name: link, label: Link, type: string }
   - name: beyond
-    label: Beyond the CV
+    label: Side quests
     type: file
     path: data/beyond.json
     format: json

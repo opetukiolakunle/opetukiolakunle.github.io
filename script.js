@@ -9,13 +9,18 @@ const box = (tag, cls, ...kids) => { const e = el(tag, "", cls); e.append(...kid
 const src = p => p.replace(/^\/+/, "");
 const photo = (p, alt, cls = "photo") => p ? Object.assign(el("img", "", cls), { src: src(p), alt: alt || "", loading: "lazy" }) : null;
 const link = (href, text) => Object.assign(el("a", text), { href });
-const slot = id => document.querySelector(`#${id} > div`);
+const slot = (id, n = 0) => document.querySelectorAll(`#${id} > div`)[n];
 // Anything still in [square brackets] is an unfinished note, so visitors never see it.
 const clean = v =>
   typeof v === "string" ? v.replace(/\[[^\]]*\]/g, "").trim() :
   Array.isArray(v) ? v.map(clean) :
   v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
 const load = async n => clean(window.DATA ? window.DATA[n] : await (await fetch(`data/${n}.json`, { cache: "no-cache" })).json());
+
+// Profiles and the CV open in a new tab, so visitors keep their place here. Email opens the mail app.
+new MutationObserver(() => document.querySelectorAll('#contact .links a:not([href^="mailto:"])')
+  .forEach(a => { a.target = "_blank"; a.rel = "noopener"; }))
+  .observe(document.getElementById("contact"), { childList: true, subtree: true });
 
 (async () => {
   try {
@@ -24,37 +29,81 @@ const load = async n => clean(window.DATA ? window.DATA[n] : await (await fetch(
     site.story = site.story.filter(x => x.text);
     projects = projects.filter(x => x.title);
     beyond = beyond.filter(x => x.text || x.image);
+
+    const hero = el("h1");
+    hero.append("I\u2019m " + site.name + ", an ", el("strong", "agricultural and environmental engineer"), " who also ", el("strong", "builds websites"), ".");
     document.getElementById("top").append(...[
-      photo(site.portrait, site.name, "portrait"), el("h1", site.name),
-      site.opening && el("p", site.opening, "opening"), el("p", site.intro, "small")].filter(Boolean));
-    slot("story").append(...site.story.map(s => box("div", "row", el("div", s.label, "label"), el("p", s.text))));
-    slot("journey").append(...timeline.map(t => box("article", "entry",
+      photo(site.portrait, site.name, "portrait"), hero,
+      site.opening && el("p", site.opening, "opening"), link("#about", "About me")].filter(Boolean));
+
+    const row = (label, text) => box("div", "row", el("div", label, "label"), box("div", "", ...text.split("\n\n").map(t => el("p", t))));
+    slot("about").append(...site.story.map(x => row(x.label, x.text)));
+    if (site.future) slot("about").append(row("Where next.", site.future));
+    slot("experience").append(...timeline.map(t => box("article", "entry",
       el("div", t.date, "small"), el("h3", t.title), el("p", t.summary), photo(t.image, t.title),
       t.reflection && box("details", "", el("summary", "What I took from it"), el("p", t.reflection)))));
-    slot("work").append(...projects.map(p => box("article", "project",
-      el("h3", p.title), el("p", p.role, "small"), el("p", p.text), photo(p.image, p.title),
-      p.link && link(p.link, "See the work"))));
-    slot("beyond").className = "cards";
-    slot("beyond").append(...beyond.map(b => box("article", "", el("h3", b.title), el("p", b.text), photo(b.image, b.title))));
-    slot("future").append(el("p", site.future, "future"));
-    slot("record").append(...record.map(r => box("details", "", el("summary", r.group), ...r.items.map(i => el("p", i)))));
-    const empty = { story: !site.story.length, journey: !timeline.length, work: !projects.length, beyond: !beyond.length, future: !site.future, record: !record.length };
-    Object.keys(empty).filter(id => empty[id]).forEach(id => {
-      document.getElementById(id).remove();
-      document.querySelector(`nav a[href="#${id}"]`)?.remove();
-    });
-    // Number only the chapters that are showing.
-    document.querySelectorAll("main section:not(#record) .chapter").forEach((c, i) => c.textContent = "Chapter " + ["I", "II", "III", "IV", "V"][i]);
+    slot("experience", 1).append(...projects.map(p => box("article", "project",
+      el("h3", p.title), el("p", p.role, "small"), el("p", p.text), photo(p.image, p.title), p.link && link(p.link, "See the work"))));
+    const isSkills = r => r.group.toLowerCase() === "skills";
+    slot("certifications").append(...record.filter(r => !isSkills(r)).map(r =>
+      box("div", "row", el("div", r.group, "label"), box("div", "", ...r.items.map(i => el("p", i))))));
+    slot("skills").className = "cards";
+    slot("skills").append(...record.filter(isSkills).flatMap(r => r.items).map(i => box("article", "", el("p", i))));
+    slot("quests").className = "cards";
+    slot("quests").append(...beyond.map(b => box("article", "", el("h3", b.title), el("p", b.text), photo(b.image, b.title))));
+
     const foot = document.getElementById("contact");
-    foot.append(el("h2", "Write to me."), el("p", "If something here speaks to you, I would like to hear from you."));
-    if (site.email) foot.append(box("p", "", link("mailto:" + site.email, "Email")));
-    if (site.linkedin) foot.append(box("p", "", link(site.linkedin, "LinkedIn")));
-    if (site.cv) foot.append(box("p", "", link(src(site.cv), "Download my CV")));
-    foot.append(el("div", site.signature, "sign"));
+    const line = (label, href) => href && link(href, label);
+    foot.append(el("h2", "Write to me."), ...(site.contact_intro || "").split("\n\n").map(t => el("p", t)),
+      box("div", "links", line(site.email, site.email && "mailto:" + site.email),
+        line(site.linkedin && site.linkedin.replace(/^https?:\/\/(www\.)?/, ""), site.linkedin), line(site.x && site.x.replace(/^https?:\/\/(www\.)?/, ""), site.x), line("View my CV", site.cv && src(site.cv))),
+      el("p", "Thank you for reading.", "thanks"), el("div", site.signature, "sign"));
+    follow();
   } catch (e) {
-    site.story = site.story.filter(x => x.text);
-    projects = projects.filter(x => x.title);
-    beyond = beyond.filter(x => x.text || x.image);
     document.getElementById("top").append(el("p", "The page could not load. Please refresh."));
   }
 })();
+
+// Side index, "where am I" label, and the slow fade of what you have read.
+const menu = document.getElementById("menu"), index = document.getElementById("index");
+const openIndex = on => { index.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
+menu.onclick = () => openIndex(!index.classList.contains("open"));
+index.onclick = e => e.target.closest("a") && openIndex(false);
+addEventListener("keydown", e => e.key === "Escape" && openIndex(false));
+function follow() {
+  const parts = [...document.querySelectorAll("header, main section, footer")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const update = () => {
+    let current = parts[0];
+    parts.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.top < innerHeight * .4) current = p;
+      p.style.opacity = calm.matches || p.tagName === "FOOTER" ? 1 : Math.max(.08, Math.min(1, (r.bottom - 60) / (innerHeight * .45)));
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = parts.at(-1);
+    index.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + current.id));
+    document.getElementById("where").textContent = index.querySelector("[aria-current]")?.textContent || "";
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
+// Light and dark switch, remembered on this device.
+const themeButton = document.getElementById("theme"), root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const label = () => themeButton.setAttribute("aria-pressed", isDark());
+themeButton.onclick = () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  label();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+label();
+
+// Tab icon matches the device's own light or dark setting.
+const tabIcon = document.querySelector('link[rel="icon"]'), deviceDark = matchMedia("(prefers-color-scheme: dark)");
+const lightIcon = tabIcon.getAttribute("href"), darkIcon = window.DARK_ICON || "media/favicon-dark.png";
+const setIcon = () => tabIcon.setAttribute("href", deviceDark.matches ? darkIcon : lightIcon);
+deviceDark.addEventListener("change", setIcon);
+setIcon();

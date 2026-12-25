@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olakunle Opetuki</title>
+<link rel="icon" href="media/favicon.png">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="description" content="The story, work and direction of Olakunle Opetuki.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@400;500&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&family=Mrs+Saint+Delafield&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="#story">Story</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#beyond">Beyond</a><a href="#future">Next</a><a href="#contact">Contact</a></nav>
+<div id="loader" aria-hidden="true"><span class="logo"></span><svg viewBox="0 0 200 90"><path d="M10 25q45-22 90 0t90 0"/><path d="M10 48q45-22 90 0t90 0"/><path d="M10 71q45-22 90 0t90 0"/></svg></div>
+<div class="bar"><a href="#top" aria-label="Back to the top"><span class="logo"></span></a><span id="where">Hi</span><span class="tools"><button id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></button><button id="menu" aria-expanded="false" aria-controls="index">Menu</button></span></div>
+<nav id="index" aria-label="Index"><a href="#top">Hi</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#quests">Side quests</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="wrap">
   <header id="top"></header>
   <main>
-    <section id="story"><p class="chapter">Chapter I</p><h2>My story.</h2><div></div></section>
-    <section id="journey"><p class="chapter">Chapter II</p><h2>Turning points.</h2><div class="timeline"></div></section>
-    <section id="work"><p class="chapter">Chapter III</p><h2>Things I have built and studied.</h2><div></div></section>
-    <section id="beyond"><p class="chapter">Chapter IV</p><h2>Beyond the CV.</h2><div></div></section>
-    <section id="future"><p class="chapter">Chapter V</p><h2>Where I am going.</h2><div></div></section>
-    <section id="record"><p class="chapter">Appendix</p><h2>For the record.</h2><div></div></section>
+    <section id="about"><h2>About.</h2><div></div></section>
+    <section id="experience"><h2>Experience.</h2><div class=timeline></div><div></div></section>
+    <section id="certifications"><h2>Certifications.</h2><div></div></section>
+    <section id="quests"><h2>Side quests.</h2><div></div></section>
+    <section id="skills"><h2>Skills.</h2><div></div></section>
   </main>
   <footer id="contact"></footer>
 </div>

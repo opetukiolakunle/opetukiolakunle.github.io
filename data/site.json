@@ -1,25 +1,43 @@
 {
   "name": "Olakunle Opetuki",
-  "signature": "Tèmí",
+  "signature": "Gabriel",
   "portrait": "",
   "opening": "[One line about who you are and where you are heading.]",
   "intro": "Agricultural and environmental engineer, and builder of websites. Living in Nigeria.",
   "story": [
     {
-      "label": "Where it began.",
-      "text": "[What you wanted to be growing up, and how you got here.]"
+      "label": "",
+      "text": "My name is Olakunle Gabriel Opetuki and I am from Nigeria. I am a designer, a builder, a First Class engineer by training, an explorer and a lover of systems.\n\nMy interests have never been limited to one subject. I enjoy understanding how things work, exploring unfamiliar ideas and finding connections between different fields. Over time, this has taken me from engineering and agriculture into technology, photography, design and other areas I continue to explore."
     },
     {
-      "label": "Nature.",
-      "text": "[How a close friend would describe you, and what people get wrong at first.]"
+      "label": "The way I see things.",
+      "text": "I enjoy puzzles, working through problems and exploring questions that don’t always have straightforward answers. I like paying attention to details, making connections and considering different ways of looking at a subject.\n\nFor me, learning is not limited to what I studied at university. There is something rewarding about approaching an unfamiliar subject and gradually making sense of it."
     },
     {
-      "label": "What comes naturally.",
-      "text": "[The things you do without being asked.]"
+      "label": "A mind in many places.",
+      "text": "Reading, music, photography, design and puzzles are among the things I enjoy.\n\nReading exposes me to ideas and experiences beyond my own. Music accompanies different moments of my day, while photography encourages me to observe my surroundings more closely. Design gives me room to experiment with visual expression, and puzzles offer a different kind of challenge.\n\nThese interests do not all need to become something more. I enjoy having them as part of my life."
+    },
+    {
+      "label": "Land, life and everything between.",
+      "text": "My interest in agriculture began long before university. Growing up with exposure to farming gave me an appreciation for food production and the work behind it.\n\nStudying Agricultural and Environmental Engineering introduced me to the relationships between soil, water, plants and the environment, as well as the role engineering can play in agricultural systems.\n\nI am particularly interested in agricultural research, plant health and sustainable food production. I hope to deepen my understanding of these areas and contribute to practical solutions that benefit farmers and the people who depend on their produce."
+    },
+    {
+      "label": "An unfinished collection.",
+      "text": "I enjoy exploring unfamiliar areas and picking up new skills. This has led me into website development, digital design and other aspects of technology. I am also learning Spanish, which gives me an opportunity to explore another language and connect with different cultures.\n\nI am still discovering which interests will become central to my professional life and which will remain personal pursuits. I see value in both."
+    },
+    {
+      "label": "Things I’m learning to value.",
+      "text": "I am still developing my understanding of what I want to stand for, but a few ideas matter to me: curiosity, personal growth, useful knowledge and the ability to contribute positively to the world around me."
+    },
+    {
+      "label": "Still becoming.",
+      "text": "I don’t have a complete picture of where everything is going, and I am comfortable with that.\n\nThere are subjects I want to understand, places I hope to experience, skills I want to develop and ideas I have yet to explore. This website is one way of keeping track of that journey."
     }
   ],
   "future": "[The problems you want to work on, what you want to learn next, and why.]",
-  "email": "",
-  "linkedin": "",
-  "cv": ""
+  "email": "opetukiolakunle@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/olakunleopetuki",
+  "cv": "",
+  "x": "https://x.com/elnucalo",
+  "contact_intro": "Good conversations can lead to interesting ideas, collaborations and opportunities.\n\nWhether you’d like to discuss research, technology, design or photography, or simply share an interesting idea, I’d be glad to hear from you."
 }
