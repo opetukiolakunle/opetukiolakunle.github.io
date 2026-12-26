@@ -67,7 +67,7 @@ content:
       - { name: text, label: Text, type: text }
       - { name: image, label: Photo, type: image }
   - name: record
-    label: Certifications, awards, skills
+    label: Skills
     type: file
     path: data/record.json
     format: json

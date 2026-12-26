@@ -1,11 +1,40 @@
 [
   {
-    "group": "Skills",
+    "group": "Technology & Software",
     "items": [
-      "GIS and spatial analysis",
-      "MATLAB",
-      "Web and UI design",
-      "Technical writing"
+      "Data Analysis",
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Microsoft PowerPoint",
+      "ArcGIS (ArcMap)"
+    ]
+  },
+  {
+    "group": "Programming",
+    "items": [
+      "JavaScript",
+      "Python"
+    ]
+  },
+  {
+    "group": "Design & Digital Development",
+    "items": [
+      "Figma",
+      "Notion",
+      "Webflow",
+      "Mailchimp",
+      "WordPress"
+    ]
+  },
+  {
+    "group": "Professional & Interpersonal Skills",
+    "items": [
+      "Scientific Communication",
+      "Scientific Writing & Presentation",
+      "Problem-Solving",
+      "Adaptability",
+      "Teamwork & Collaboration",
+      "Empathy"
     ]
   }
 ]

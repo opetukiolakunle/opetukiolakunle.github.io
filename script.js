@@ -22,6 +22,14 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
   .forEach(a => { a.target = "_blank"; a.rel = "noopener"; }))
   .observe(document.getElementById("contact"), { childList: true, subtree: true });
 
+// Small copies for the grids; the larger picture loads only when someone taps it.
+const small = path => path.replace(/media\/images\/(certs|gallery)\//, "media/images/thumbs/");
+const thumbnail = (path, thumb, alt) => {
+  const img = photo(thumb || small(path), alt);
+  img.loading = "lazy"; img.decoding = "async"; img.dataset.full = src(path);
+  return img;
+};
+
 (async () => {
   try {
     let [site, research, work, beyond, record, certificates, gallery] =
@@ -35,7 +43,7 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
       photo(site.portrait, site.name, "portrait"), hero,
       site.opening && el("p", site.opening, "opening"), link("#about", "About me")].filter(Boolean));
 
-    const row = (label, text) => box("div", "row", el("div", label, "label"), box("div", "", ...text.split("\n\n").map(t => el("p", t))));
+    const row = (label, text) => box("div", "row", el("div", label, "label"), box("div", "", ...text.split("\n\n").map(t => { const p = el("p"); p.append(...t.split("*").map((part, i) => i % 2 ? el("em", part) : part)); return p; })));
     slot("about").append(...site.story.map(x => row(x.label, x.text)));
     if (site.future) slot("about").append(row("Where next.", site.future));
     slot("experience").className = "track";
@@ -46,25 +54,30 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
       el("h3", "Work experience", "part"),
       el("p", "Some of my practical experience includes:"),
       ...work.map(w => box("article", "item", el("h4", w.title), box("ul", "", ...(w.points || []).map(t => el("li", t))))));
-    const isSkills = r => r.group.toLowerCase() === "skills";
     slot("gallery").append(el("p", "A visual collection of activities, projects and moments from my academic and practical experiences."),
       ...gallery.map(g => box("article", "item", el("h4", g.group),
         !(g.photos || []).length && box("ul", "", ...(g.items || []).map(t => el("li", t))),
         box("div", "shots", ...(g.photos || []).filter(p => p.image).map(p => {
           const open = Object.assign(link(src(p.image), ""), { className: "shot" });
-          open.append(photo(p.image, p.caption || g.group));
+          open.append(thumbnail(p.image, p.thumb, p.caption || g.group));
           return box("figure", "", open, p.caption && el("figcaption", p.caption));
         })))));
     slot("certifications").append(box("div", "certs", ...[...certificates].sort((a, b) => String(b.issued || "").localeCompare(String(a.issued || ""))).map(c => {
       const open = c.image && Object.assign(link(src(c.image), ""), { target: "_blank", rel: "noopener" });
-      if (open) open.append(photo(c.image, "Certificate: " + c.title));
-      return box("figure", "cert", open, box("figcaption", "", el("strong", c.title),
-        el("span", [c.issuer, c.date].filter(Boolean).join(" \u00b7 "), "small")));
+      if (open) open.append(thumbnail(c.image, c.thumb, "Certificate: " + c.title));
+      return box("figure", "cert", open);
     })));
-    slot("skills").className = "cards";
-    slot("skills").append(...record.filter(isSkills).flatMap(r => r.items).map(i => box("article", "", el("p", i))));
-    slot("quests").className = "cards";
-    slot("quests").append(...beyond.map(b => box("article", "", el("h3", b.title), el("p", b.text), photo(b.image, b.title))));
+    slot("skills").className = "";
+    slot("skills").append(...record.map((g, i) => box("div", "skill-group",
+      el("span", String(i + 1).padStart(2, "0"), "num"),
+      box("div", "", el("h3", g.group), box("ul", "tags", ...(g.items || []).map(t => el("li", t)))))));
+    // Side quests: one continuous story, each interest named where its part begins.
+    slot("quests").className = "story";
+    slot("quests").append(...beyond.map(x => {
+      const parts = x.text.split("\n\n").map(t => el("p", t));
+      if (x.title) parts[0].prepend(el("h3", x.title), " ");
+      return box("div", "", ...parts, photo(x.image, x.title));
+    }));
 
     const foot = document.getElementById("contact");
     const line = (label, href) => href && link(href, label);
@@ -128,9 +141,12 @@ document.addEventListener("click", e => {
   const a = e.target.closest(".cert a, a.shot");
   if (!a) return;
   e.preventDefault();
-  const big = document.createElement("dialog"), img = a.querySelector("img").cloneNode();
+  const big = document.createElement("dialog"), img = document.createElement("img");
+  const shown = a.querySelector("img");
+  img.src = shown.dataset.full || shown.src; img.alt = shown.alt;
   big.className = "viewer";
-  big.innerHTML = '<form method="dialog"><button>Close</button></form>';
+  big.innerHTML = '<div class="close"><button type="button">Close</button></div>';
+  big.querySelector("button").addEventListener("click", () => big.close());
   big.append(img);
   big.addEventListener("click", x => { if (x.target === big) big.close(); });
   big.addEventListener("close", () => big.remove());

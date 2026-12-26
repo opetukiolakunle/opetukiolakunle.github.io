@@ -40,7 +40,7 @@ footer{padding:80px 0;border-top:1px solid var(--ink)}
 #index.open{visibility:visible;transform:none}
 #index a{padding:12px 0;text-decoration:none;color:var(--muted)}
 #index a[aria-current]{color:var(--ink);border-bottom:2px solid var(--lilac)}
-#loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--ivory);animation:gone .4s 3s forwards}
+#loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--ivory);animation:gone .4s 1.8s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes gone{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#loader{display:none}#index{transition:none}}
@@ -94,21 +94,6 @@ h4{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 10px}
 .track::before{content:"";position:absolute;left:6px;top:18px;bottom:0;width:1px;background:var(--ink)}
 .track .part{position:relative}
 .track .part::before{content:"";position:absolute;left:-26px;top:50%;margin-top:-6px;width:13px;height:13px;border-radius:50%;background:var(--lilac)}
-/* Loader: a technical drawing that builds itself. */
-.drawing{width:min(340px,88vw);fill:none}
-.drawing path{stroke:var(--ink);stroke-width:1}
-.drawing .guide{stroke:var(--lilac);stroke-width:.6}
-.drawing .centre{stroke:var(--lilac);stroke-width:.6;stroke-dasharray:14 3 2 3}
-.drawing .outline{stroke-width:1.2}
-.drawing .dim,.drawing .heads{stroke:var(--deep);stroke-width:.7}
-.drawing .heads{fill:var(--deep)}
-.drawing text{font:9px Inter,sans-serif;fill:var(--deep);text-anchor:middle}
-.drawing .title{fill:var(--muted);letter-spacing:.2em;font-size:7.5px}
-.drawing .guide,.drawing .outline,.drawing .dim{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s var(--d) ease-in-out forwards}
-.drawing .outline{animation-duration:1.1s}
-.drawing .appear{opacity:0;animation:appear .3s var(--d) forwards}
-.drawing .ink{fill:var(--ink);stroke:none;opacity:0;animation:appear .5s 2.3s forwards}
-@keyframes appear{to{opacity:1}}
 
 /* Certificates */
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px;margin-bottom:48px}
@@ -121,7 +106,7 @@ h4{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 10px}
 .viewer{border:0;padding:12px;width:min(94vw,900px);max-height:92vh;background:var(--ivory);color:var(--ink)}
 .viewer::backdrop{background:#000c}
 .viewer img{display:block;width:100%;height:auto;margin:0;aspect-ratio:auto}
-.viewer form{text-align:right;margin-bottom:8px}
+.viewer .close{text-align:right;margin-bottom:8px}
 .viewer button{font:14px Inter,sans-serif;min-height:44px;padding:0 18px;background:none;border:1px solid var(--rule);border-radius:99px;color:var(--ink)}
 
 /* Work gallery */
@@ -130,3 +115,23 @@ h4{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 10px}
 .shots figure{margin:0;border:0;padding:0}
 .shots .shot img{aspect-ratio:1;object-position:50% 35%}
 .shots figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--muted)}
+/* Loading progress: the logo, a bar that fills, and a count. */
+#loader .logo{height:40px}
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+.progress{width:min(220px,60vw);height:3px;background:var(--rule);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--deep);transform-origin:left;transform:scaleX(0);animation:fill 1.6s ease-in-out forwards}
+.percent{font:12px Inter,sans-serif;letter-spacing:.12em;color:var(--muted);counter-reset:n var(--n);animation:count 1.6s ease-in-out forwards}
+.percent::after{content:counter(n) "%"}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes count{to{--n:100}}
+
+
+/* Skills: numbered groups of tags. */
+.skill-group{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:28px 0;border-top:1px solid var(--rule)}
+.skill-group .num{font:italic 1.5rem/1.3 Spectral,serif;color:var(--deep)}
+.skill-group h3{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font:14px/1.4 Inter,sans-serif;border:1px solid var(--lilac);border-radius:99px;padding:7px 14px;margin:0}
+/* Side quests: one flowing story in the site's own type, with run-in headings. */
+.story>div+div{margin-top:34px}
+.story h3{display:inline;font:italic 400 1.2em Spectral,serif;color:var(--deep);margin:0}

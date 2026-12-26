@@ -1,17 +1,27 @@
 [
   {
-    "title": "Building websites",
-    "text": "Front-end website development, with an eye for how people find and use a page.",
+    "title": "",
+    "text": "Some interests find their way into our lives without much planning. Mine have taken me from experimenting with code to playing around with visual ideas and spending time behind a camera. They may not all connect directly to my academic background, but each gives me a different way to explore, create and learn.",
     "image": ""
   },
   {
-    "title": "Side quests",
-    "text": "[Hobbies, experiments and things you do on the side.]",
+    "title": "Building for the Web.",
+    "text": "My interest in technology gradually grew into an interest in how things are made on the internet. I started exploring website development, learning how different elements come together to create the digital experiences we use every day.\n\nWhat I enjoy most is the process of bringing an idea to life. A simple thought can turn into a layout, a few lines of code and eventually something people can interact with. There is always something new to try, improve or figure out, which keeps the process interesting.",
     "image": ""
   },
   {
-    "title": "What I care about",
-    "text": "[Something you care about and what you have done about it.]",
+    "title": "An Eye for Design.",
+    "text": "Somewhere along the way, I became just as interested in how things look as I was in how they work. I started paying more attention to typography, layouts, colours and the little details that can change the feel of an entire composition.\n\nI enjoy experimenting with visual ideas and seeing how different elements work together. I have a particular appreciation for minimal and editorial design, where simplicity doesn’t have to mean a lack of character.",
+    "image": ""
+  },
+  {
+    "title": "Behind the Lens.",
+    "text": "Photography gives me a reason to slow down and pay closer attention to the world around me. Sometimes it’s an interesting detail, an unusual composition or an ordinary scene that looks different from a particular angle.\n\nI enjoy working independently as a photographer, taking an idea from finding a subject to capturing and reviewing the final image. Every photograph is an opportunity to notice something I might otherwise have overlooked.",
+    "image": ""
+  },
+  {
+    "title": "A Few Other Things.",
+    "text": "Away from screens and cameras, I enjoy reading, listening to music and solving puzzles. I’m also learning Spanish, which has been an enjoyable way to explore another language and discover more about the cultures connected to it.\n\nI tend to follow my curiosity wherever it leads. Not every interest needs a destination, and not everything I learn needs to become a profession. Sometimes, it’s enough to simply enjoy the process of discovering something new.",
     "image": ""
   }
 ]
