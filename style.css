@@ -40,7 +40,7 @@ footer{padding:80px 0;border-top:1px solid var(--ink)}
 #index.open{visibility:visible;transform:none}
 #index a{padding:12px 0;text-decoration:none;color:var(--muted)}
 #index a[aria-current]{color:var(--ink);border-bottom:2px solid var(--lilac)}
-#loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--ivory);animation:gone .4s 1.8s forwards}
+#loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--ivory);animation:gone .4s 12s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes gone{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#loader{display:none}#index{transition:none}}
@@ -117,13 +117,10 @@ h4{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 10px}
 .shots figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--muted)}
 /* Loading progress: the logo, a bar that fills, and a count. */
 #loader .logo{height:40px}
-@property --n{syntax:"<integer>";initial-value:0;inherits:false}
 .progress{width:min(220px,60vw);height:3px;background:var(--rule);border-radius:3px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--deep);transform-origin:left;transform:scaleX(0);animation:fill 1.6s ease-in-out forwards}
-.percent{font:12px Inter,sans-serif;letter-spacing:.12em;color:var(--muted);counter-reset:n var(--n);animation:count 1.6s ease-in-out forwards}
-.percent::after{content:counter(n) "%"}
-@keyframes fill{to{transform:scaleX(1)}}
-@keyframes count{to{--n:100}}
+.progress i{display:block;height:100%;background:var(--deep);transform-origin:left;transform:scaleX(0);transition:transform .2s}
+.percent{font:12px Inter,sans-serif;letter-spacing:.12em;color:var(--muted)}
+#loader.done{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 
 
 /* Skills: numbered groups of tags. */
@@ -162,3 +159,4 @@ h4{font-size:1.1rem}
 footer{padding:136px 0}
 footer .links{gap:24px;margin:56px 0;font-size:14px}
 footer .thanks{font-size:1.3rem;margin-top:88px}
+#wall>h3{margin-bottom:24px}

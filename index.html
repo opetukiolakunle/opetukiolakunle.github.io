@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="loader" aria-hidden="true"><span class="logo"></span><div class="progress"><i></i></div><span class="percent"></span></div>
+<div id="loader" aria-hidden="true"><span class="logo"></span><div class="progress"><i></i></div><span class="percent">0%</span></div>
 <div class="bar"><a href="#top" aria-label="Back to the top"><span class="logo"></span></a><span id="where">Hi</span><span class="tools"><button id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></button><button id="menu" aria-expanded="false" aria-controls="index">Menu</button></span></div>
 <nav id="index" aria-label="Index"><a href="#top">Hi</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#gallery">Work gallery</a><a href="#certifications">Certifications</a><a href="#quests">Side quests</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="wrap">
@@ -25,7 +25,9 @@
     <section id="skills"><h2>Skills.</h2><div></div></section>
   </main>
   <footer id="contact"></footer>
-    <div id="wall"><div class="board"><canvas aria-label="Drawing area"></canvas>
+    <div id="wall"><h3>Leave a little mark.</h3>
+      <p>Before you leave, you’re welcome to leave a small drawing on my wall. A sketch, an idea or simply a few lines. It doesn’t have to be anything serious.</p>
+      <div class="board"><canvas aria-label="Drawing area"></canvas>
         <div class="zoom"><button type="button" data-act="out" aria-label="Zoom out">−</button><span data-zoom>100%</span><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Fit</button></div>
       </div>
       <div class="tools-row"><button type="button" class="dot" data-color="#292929" style="--c:#292929" aria-label="Charcoal" aria-pressed="true"></button><button type="button" class="dot" data-color="#8E6BB8" style="--c:#8E6BB8" aria-label="Lilac" aria-pressed="false"></button><button type="button" class="dot" data-color="#E0702F" style="--c:#E0702F" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-color="#2E9E57" style="--c:#2E9E57" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" data-color="#2F6FD6" style="--c:#2F6FD6" aria-label="Blue" aria-pressed="false"></button><button type="button" data-act="width">Thin</button><button type="button" data-act="move" aria-pressed="false">Move</button></div>

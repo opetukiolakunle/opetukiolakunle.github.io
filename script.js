@@ -15,7 +15,26 @@ const clean = v =>
   typeof v === "string" ? v.replace(/\[[^\]]*\]/g, "").trim() :
   Array.isArray(v) ? v.map(clean) :
   v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
-const load = async n => clean(window.DATA ? window.DATA[n] : await (await fetch(`data/${n}.json`, { cache: "no-cache" })).json());
+// The preloader counts what has really arrived: seven data files, four fonts, the logo and the page itself.
+const loader = document.getElementById("loader");
+let arrived = 0;
+const step = () => {
+  const done = Math.min(++arrived / 13, 1);
+  loader.querySelector("i").style.transform = `scaleX(${done})`;
+  loader.querySelector(".percent").textContent = Math.round(done * 100) + "%";
+  if (done === 1) setTimeout(() => loader.classList.add("done"), 250);
+};
+const track = p => p.catch(() => {}).then(step);
+["300 1em Spectral", "italic 300 1em Spectral", "400 1em Inter", '1em "Mrs Saint Delafield"']
+  .forEach(f => track(document.fonts.load(f)));
+track(Object.assign(new Image(), { src: "media/logo.png" }).decode());
+// A very slow connection should not keep anyone waiting at the door.
+setTimeout(() => loader.classList.add("done"), 8000);
+
+const load = async n => {
+  try { return clean(window.DATA ? window.DATA[n] : await (await fetch(`data/${n}.json`, { cache: "no-cache" })).json()); }
+  finally { step(); }
+};
 
 // Profiles and the CV open in a new tab, so visitors keep their place here. Email opens the mail app.
 new MutationObserver(() => document.querySelectorAll('#contact .links a:not([href^="mailto:"])')
@@ -89,6 +108,8 @@ const thumbnail = (path, thumb, alt) => {
     follow();
   } catch (e) {
     document.getElementById("top").append(el("p", "The page could not load. Please refresh."));
+  } finally {
+    step();
   }
 })();
 
