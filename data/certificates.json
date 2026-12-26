@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Plant Disease Diagnostics: From Symptoms to Pathogen",
+    "issuer": "Phyto Learn Academy",
+    "date": "December 2026",
+    "image": "media/images/certs/plant-disease-diagnostics.jpg",
+    "issued": "2026-12-18"
+  },
+  {
+    "title": "Plant Nutrition and Mineral Physiology",
+    "issuer": "Phyto Learn Academy",
+    "date": "December 2026",
+    "image": "media/images/certs/plant-nutrition.jpg",
+    "issued": "2026-12-18"
+  },
+  {
+    "title": "Plant Physiology Fundamentals",
+    "issuer": "Phyto Learn Academy",
+    "date": "December 2026",
+    "image": "media/images/certs/plant-physiology.jpg",
+    "issued": "2026-12-17"
+  },
+  {
+    "title": "Surveillance and Pest Status Determination",
+    "issuer": "FAO elearning Academy",
+    "date": "December 2026",
+    "image": "media/images/certs/pest-surveillance.jpg",
+    "issued": "2026-12-19"
+  },
+  {
+    "title": "Engineers-in-Society Course and Symposium",
+    "issuer": "School of Engineering, FUTA",
+    "date": "2022/2023 session",
+    "image": "media/images/certs/engineers-in-society.jpg",
+    "issued": "2023-08-01"
+  },
+  {
+    "title": "Soft Skills Training",
+    "issuer": "Jobberman",
+    "date": "June 2022",
+    "image": "media/images/certs/jobberman-soft-skills.jpg",
+    "issued": "2022-06-01"
+  },
+  {
+    "title": "Basic Training in Photography",
+    "issuer": "RCCG Grace Dwellers Assembly",
+    "date": "May 2026",
+    "image": "media/images/certs/photography.jpg",
+    "issued": "2026-06-21"
+  },
+  {
+    "title": "Akure City Marathon, Independence Edition",
+    "issuer": "NinetyNine Lifestyle",
+    "date": "October 2026",
+    "image": "media/images/certs/akure-city-marathon.jpg",
+    "issued": "2026-10-01"
+  }
+]

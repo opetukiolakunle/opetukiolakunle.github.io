@@ -24,13 +24,13 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
 
 (async () => {
   try {
-    let [site, research, work, beyond, record] =
-      await Promise.all(["site", "research", "work", "beyond", "record"].map(load));
+    let [site, research, work, beyond, record, certificates, gallery] =
+      await Promise.all(["site", "research", "work", "beyond", "record", "certificates", "gallery"].map(load));
     site.story = site.story.filter(x => x.text);
     beyond = beyond.filter(x => x.text || x.image);
 
     const hero = el("h1");
-    hero.append("I\u2019m " + site.name + ", an ", el("strong", "agricultural and environmental engineer"), " who also ", el("strong", "builds websites"), ".");
+    hero.append("I\u2019m " + site.name + ". An ", el("strong", "Agricultural and Environmental Engineer"), " with interests in research, systems and technology.");
     document.getElementById("top").append(...[
       photo(site.portrait, site.name, "portrait"), hero,
       site.opening && el("p", site.opening, "opening"), link("#about", "About me")].filter(Boolean));
@@ -47,8 +47,20 @@ new MutationObserver(() => document.querySelectorAll('#contact .links a:not([hre
       el("p", "Some of my practical experience includes:"),
       ...work.map(w => box("article", "item", el("h4", w.title), box("ul", "", ...(w.points || []).map(t => el("li", t))))));
     const isSkills = r => r.group.toLowerCase() === "skills";
-    slot("certifications").append(...record.filter(r => !isSkills(r)).map(r =>
-      box("div", "row", el("div", r.group, "label"), box("div", "", ...r.items.map(i => el("p", i))))));
+    slot("gallery").append(el("p", "A visual collection of activities, projects and moments from my academic and practical experiences."),
+      ...gallery.map(g => box("article", "item", el("h4", g.group),
+        !(g.photos || []).length && box("ul", "", ...(g.items || []).map(t => el("li", t))),
+        box("div", "shots", ...(g.photos || []).filter(p => p.image).map(p => {
+          const open = Object.assign(link(src(p.image), ""), { className: "shot" });
+          open.append(photo(p.image, p.caption || g.group));
+          return box("figure", "", open, p.caption && el("figcaption", p.caption));
+        })))));
+    slot("certifications").append(box("div", "certs", ...[...certificates].sort((a, b) => String(b.issued || "").localeCompare(String(a.issued || ""))).map(c => {
+      const open = c.image && Object.assign(link(src(c.image), ""), { target: "_blank", rel: "noopener" });
+      if (open) open.append(photo(c.image, "Certificate: " + c.title));
+      return box("figure", "cert", open, box("figcaption", "", el("strong", c.title),
+        el("span", [c.issuer, c.date].filter(Boolean).join(" \u00b7 "), "small")));
+    })));
     slot("skills").className = "cards";
     slot("skills").append(...record.filter(isSkills).flatMap(r => r.items).map(i => box("article", "", el("p", i))));
     slot("quests").className = "cards";
@@ -110,3 +122,18 @@ const lightIcon = tabIcon.getAttribute("href"), darkIcon = window.DARK_ICON || "
 const setIcon = () => tabIcon.setAttribute("href", deviceDark.matches ? darkIcon : lightIcon);
 deviceDark.addEventListener("change", setIcon);
 setIcon();
+
+// Tap a certificate to see it large, without leaving the page.
+document.addEventListener("click", e => {
+  const a = e.target.closest(".cert a, a.shot");
+  if (!a) return;
+  e.preventDefault();
+  const big = document.createElement("dialog"), img = a.querySelector("img").cloneNode();
+  big.className = "viewer";
+  big.innerHTML = '<form method="dialog"><button>Close</button></form>';
+  big.append(img);
+  big.addEventListener("click", x => { if (x.target === big) big.close(); });
+  big.addEventListener("close", () => big.remove());
+  document.body.append(big);
+  big.showModal();
+});

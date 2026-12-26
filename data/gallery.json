@@ -1,0 +1,68 @@
+[
+  {
+    "group": "Research & Fieldwork",
+    "items": [
+      "Soil sampling and field data collection.",
+      "Research activities and GIS work.",
+      "Greenhouse tomato production."
+    ],
+    "photos": [
+      {
+        "image": "media/images/gallery/greenhouse-bags.jpg",
+        "caption": "Planting bags set out in the greenhouse"
+      },
+      {
+        "image": "media/images/gallery/tomato-seedlings.jpg",
+        "caption": "Tomato seedlings ready for planting"
+      },
+      {
+        "image": "media/images/gallery/arcmap-ndvi.jpg",
+        "caption": "NDVI analysis in ArcMap"
+      }
+    ]
+  },
+  {
+    "group": "Technical & Workshop",
+    "items": [
+      "Mechanical workshop activities.",
+      "Machining and fabrication.",
+      "Completed engineering models."
+    ],
+    "photos": [
+      {
+        "image": "media/images/gallery/welding.jpg",
+        "caption": "Arc welding a frame"
+      },
+      {
+        "image": "media/images/gallery/drilling.jpg",
+        "caption": "Drilling on the pillar drill"
+      },
+      {
+        "image": "media/images/gallery/grinding.jpg",
+        "caption": "Grinding at the workshop"
+      }
+    ]
+  },
+  {
+    "group": "Projects & Collaborations",
+    "items": [
+      "Group research activities.",
+      "Engineering projects.",
+      "Teamwork and practical training."
+    ],
+    "photos": [
+      {
+        "image": "media/images/gallery/solar-water-heater.jpg",
+        "caption": "Solar water heating system"
+      },
+      {
+        "image": "media/images/gallery/solar-panel-stand.jpg",
+        "caption": "Solar panel stand"
+      },
+      {
+        "image": "media/images/gallery/gas-cookers.jpg",
+        "caption": "Fabricated gas cookers"
+      }
+    ]
+  }
+]
