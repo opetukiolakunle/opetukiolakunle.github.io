@@ -1,6 +1,6 @@
 // A shared doodle wall. A Google Apps Script (see doodle-wall.gs) stores the drawings in a Google Sheet.
 // Paste its web app address between the quotes to switch sharing on.
-const NOTE_URL = "";
+const NOTE_URL = "https://script.google.com/macros/s/AKfycbzNjoCtKEjURdyYdlJKLn4LpLnskLtU-cHMv2i8FYRjl3CxdH-31q4duvzixhJJ30X8sA/exec";
 (() => {
   const root = document.getElementById("wall");
   if (!root) return;
@@ -80,30 +80,12 @@ const NOTE_URL = "";
     draw();
   });
 
-  // A picture of everything drawn, however far the visitor moved around.
-  function picture() {
-    const pts = mine.flatMap(s => s.p), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = 30;
-    const left = Math.min(...xs) - pad, top = Math.min(...ys) - pad;
-    const w = Math.max(...xs) + pad - left, h = Math.max(...ys) + pad - top, k = Math.min(1, 1200 / Math.max(w, h));
-    const out = Object.assign(document.createElement("canvas"), { width: Math.ceil(w * k), height: Math.ceil(h * k) });
-    const c = out.getContext("2d");
-    c.fillStyle = "#FDFCFA"; c.fillRect(0, 0, out.width, out.height);
-    c.scale(k, k); c.translate(-left, -top); c.lineCap = c.lineJoin = "round";
-    mine.forEach(s => {
-      c.strokeStyle = s.c; c.lineWidth = s.w; c.beginPath();
-      s.p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-      if (s.p.length === 1) c.lineTo(s.p[0][0] + .1, s.p[0][1]);
-      c.stroke();
-    });
-    return out.toDataURL("image/png");
-  }
-
   async function leave(button) {
     if (!mine.length) { note.textContent = "Draw something first."; return; }
     if (!NOTE_URL) { note.textContent = "The wall isn’t connected yet, so this stays on your screen only."; return; }
     button.disabled = true;
     try {
-      const r = await fetch(NOTE_URL, { method: "POST", body: JSON.stringify({ strokes: mine, image: picture() }) });
+      const r = await fetch(NOTE_URL, { method: "POST", body: JSON.stringify({ strokes: mine }) });
       if ((await r.text()) !== "ok") throw 0;
       shared.push(...mine); mine = []; draw();
       note.textContent = "It’s on the wall. Thank you.";
