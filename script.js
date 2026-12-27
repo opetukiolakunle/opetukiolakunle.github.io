@@ -38,8 +38,6 @@ const reveal = () => {
     let i = 0;
     entries.forEach(x => {
       const on = x.isIntersecting;
-      // Hidden blocks drift away from the screen (up or down), so they never flicker at the edge.
-      x.target.classList.toggle("past", !on && x.boundingClientRect.top < 0);
       x.target.style.transitionDelay = on ? Math.min(i++, 5) * 80 + "ms" : "0ms";
       x.target.classList.toggle("in", on);
     });
