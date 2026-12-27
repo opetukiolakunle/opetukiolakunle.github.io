@@ -30,24 +30,51 @@ const track = p => p.catch(() => {}).then(step);
 // A very slow connection should not keep anyone waiting at the door.
 setTimeout(() => loader.classList.add("done"), 8000);
 
-// Blocks fade in as they scroll into view and fade out once you have scrolled past.
-// Without this script, or with reduced motion switched on, everything simply stays visible.
+// Reading focus: the block you are reading is sharp, the rest stay faint, and a thin line marks your place.
+// Without this script, or with reduced motion switched on, everything is simply shown in full.
 const reveal = () => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const seen = new IntersectionObserver(entries => {
-    let i = 0;
-    entries.forEach(x => {
-      const on = x.isIntersecting;
-      x.target.style.transitionDelay = on ? Math.min(i++, 5) * 80 + "ms" : "0ms";
-      x.target.classList.toggle("in", on);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const groups = [[...document.getElementById("top").children]];
+  document.querySelectorAll("main section").forEach(s => {
+    let lead = [s.querySelector(":scope > h2")];
+    s.querySelectorAll(":scope > div > *").forEach(n => {
+      if (n.matches("h3, p")) return lead.push(n); // a heading or introduction stays with what follows it
+      groups.push([...lead, n]);
+      lead = [];
     });
-  }, { rootMargin: "-12% 0px -8% 0px" });
-  document.querySelectorAll("#top > *, section > h2, section > div:not(.track) > *:not(.certs), .track > *, .cert, #contact > *, #contact .links a")
-    .forEach(n => {
-      if (n.matches("#contact > .links")) return;
-      n.classList.add("reveal");
-      seen.observe(n);
-    });
+    if (lead.length) groups.push(lead);
+  });
+  const foot = [...document.getElementById("contact").children], w = foot.findIndex(n => n.id === "wall");
+  groups.push(...[foot.slice(0, w), foot.slice(w, w + 1), foot.slice(w + 1)].filter(g => g.length));
+  groups.flat().forEach(n => { if (n.id !== "wall") n.classList.add("reveal"); }); // the drawing wall stays clear so people can draw
+
+  const rule = document.body.appendChild(el("div", "", "rule"));
+  let current = null, queued = false;
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.45;
+    const away = g => Math.max(g[0].getBoundingClientRect().top - line, line - g[g.length - 1].getBoundingClientRect().bottom, 0);
+    let next = groups.reduce((best, g) => away(g) < away(best) ? g : best);
+    if (scrollY < 40) next = groups[0];
+    else if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) next = groups[groups.length - 1];
+    if (next !== current) {
+      if (current) current.forEach(n => n.classList.remove("in"));
+      next.forEach(n => n.classList.add("in"));
+      current = next;
+      rule.getAnimations().forEach(x => { x.cancel(); x.play(); });
+    }
+    // No line beside the opening, the timeline (it has its own) or the drawing wall.
+    const first = current[0].getBoundingClientRect(), last = current[current.length - 1].getBoundingClientRect();
+    rule.hidden = current === groups[0] || current.some(n => n.id === "wall" || n.closest(".track"));
+    rule.style.top = first.top + scrollY + "px";
+    rule.style.height = last.bottom - first.top + "px";
+    rule.style.left = Math.max(first.left - 16, 4) + "px";
+  };
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", later);
+  new ResizeObserver(later).observe(document.body);
+  update();
 };
 
 const load = async n => {
