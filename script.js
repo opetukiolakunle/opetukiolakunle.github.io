@@ -30,16 +30,21 @@ const track = p => p.catch(() => {}).then(step);
 // A very slow connection should not keep anyone waiting at the door.
 setTimeout(() => loader.classList.add("done"), 8000);
 
-// Each block rises into place the first time it scrolls into view.
+// Blocks fade in as they scroll into view and fade out once you have scrolled past.
 // Without this script, or with reduced motion switched on, everything simply stays visible.
 const reveal = () => {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const seen = new IntersectionObserver(entries => entries.filter(x => x.isIntersecting).forEach((x, i) => {
-    x.target.style.transitionDelay = i * 90 + "ms";
-    x.target.classList.add("in");
-    seen.unobserve(x.target);
-  }), { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll("section > h2, section > div:not(.track) > *:not(.certs), .track > *, .cert, #contact > *, #contact .links a")
+  const seen = new IntersectionObserver(entries => {
+    let i = 0;
+    entries.forEach(x => {
+      const on = x.isIntersecting;
+      // Hidden blocks drift away from the screen (up or down), so they never flicker at the edge.
+      x.target.classList.toggle("past", !on && x.boundingClientRect.top < 0);
+      x.target.style.transitionDelay = on ? Math.min(i++, 5) * 80 + "ms" : "0ms";
+      x.target.classList.toggle("in", on);
+    });
+  }, { rootMargin: "-12% 0px -8% 0px" });
+  document.querySelectorAll("#top > *, section > h2, section > div:not(.track) > *:not(.certs), .track > *, .cert, #contact > *, #contact .links a")
     .forEach(n => {
       if (n.matches("#contact > .links")) return;
       n.classList.add("reveal");

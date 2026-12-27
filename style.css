@@ -160,7 +160,8 @@ footer .links{gap:24px;margin:56px 0;font-size:14px}
 footer .thanks{font-size:1.3rem;margin-top:88px}
 #wall>h3{margin-bottom:24px}
 
-/* Scroll animation: blocks rise gently into view. */
+/* Scroll animation: blocks fade in, then fade out once passed. */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.past{transform:translateY(-28px)}
 .reveal.in{opacity:1;transform:none}
 @media print{.reveal{opacity:1;transform:none}}
