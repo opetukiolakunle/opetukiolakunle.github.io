@@ -116,7 +116,6 @@ h4{font:400 1.3rem/1.4 Spectral,serif;margin:0 0 10px}
 .shots .shot img{aspect-ratio:1;object-position:50% 35%}
 .shots figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--muted)}
 /* Loading progress: the logo, a bar that fills, and a count. */
-#loader .logo{height:40px}
 .progress{width:min(220px,60vw);height:3px;background:var(--rule);border-radius:3px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--deep);transform-origin:left;transform:scaleX(0);transition:transform .2s}
 .percent{font:12px Inter,sans-serif;letter-spacing:.12em;color:var(--muted)}
@@ -160,3 +159,8 @@ footer{padding:136px 0}
 footer .links{gap:24px;margin:56px 0;font-size:14px}
 footer .thanks{font-size:1.3rem;margin-top:88px}
 #wall>h3{margin-bottom:24px}
+
+/* Scroll animation: blocks rise gently into view. */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media print{.reveal{opacity:1;transform:none}}

@@ -15,11 +15,11 @@ const clean = v =>
   typeof v === "string" ? v.replace(/\[[^\]]*\]/g, "").trim() :
   Array.isArray(v) ? v.map(clean) :
   v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
-// The preloader counts what has really arrived: seven data files, four fonts, the logo and the page itself.
+// The preloader counts what has really arrived: seven data files, four fonts and the page itself.
 const loader = document.getElementById("loader");
 let arrived = 0;
 const step = () => {
-  const done = Math.min(++arrived / 13, 1);
+  const done = Math.min(++arrived / 12, 1);
   loader.querySelector("i").style.transform = `scaleX(${done})`;
   loader.querySelector(".percent").textContent = Math.round(done * 100) + "%";
   if (done === 1) setTimeout(() => loader.classList.add("done"), 250);
@@ -27,9 +27,25 @@ const step = () => {
 const track = p => p.catch(() => {}).then(step);
 ["300 1em Spectral", "italic 300 1em Spectral", "400 1em Inter", '1em "Mrs Saint Delafield"']
   .forEach(f => track(document.fonts.load(f)));
-track(Object.assign(new Image(), { src: "media/logo.png" }).decode());
 // A very slow connection should not keep anyone waiting at the door.
 setTimeout(() => loader.classList.add("done"), 8000);
+
+// Each block rises into place the first time it scrolls into view.
+// Without this script, or with reduced motion switched on, everything simply stays visible.
+const reveal = () => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const seen = new IntersectionObserver(entries => entries.filter(x => x.isIntersecting).forEach((x, i) => {
+    x.target.style.transitionDelay = i * 90 + "ms";
+    x.target.classList.add("in");
+    seen.unobserve(x.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("section > h2, section > div:not(.track) > *:not(.certs), .track > *, .cert, #contact > *, #contact .links a")
+    .forEach(n => {
+      if (n.matches("#contact > .links")) return;
+      n.classList.add("reveal");
+      seen.observe(n);
+    });
+};
 
 const load = async n => {
   try { return clean(window.DATA ? window.DATA[n] : await (await fetch(`data/${n}.json`, { cache: "no-cache" })).json()); }
@@ -110,6 +126,7 @@ const thumbnail = (path, thumb, alt) => {
     document.getElementById("top").append(el("p", "The page could not load. Please refresh."));
   } finally {
     step();
+    reveal();
   }
 })();
 
