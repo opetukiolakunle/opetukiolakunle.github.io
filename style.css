@@ -166,4 +166,7 @@ footer .thanks{font-size:1.3rem;margin-top:88px}
 .rule{position:absolute;width:1px;background:var(--deep);pointer-events:none;animation:appear .6s ease}
 .rule[hidden]{display:none}
 @keyframes appear{from{opacity:0}}
-@media print{.reveal{opacity:1}.rule{display:none}}
+/* Slow slide: rises into place once. */
+.slide{opacity:0;transform:translateY(64px);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.22,.61,.36,1)}
+.slide.in{opacity:1;transform:none}
+@media print{.reveal,.slide{opacity:1;transform:none}.rule{display:none}}

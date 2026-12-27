@@ -35,7 +35,10 @@ setTimeout(() => loader.classList.add("done"), 8000);
 const reveal = () => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const groups = [[...document.getElementById("top").children]];
+  // Work gallery, certifications, skills and contact slide up slowly instead, once.
+  const slides = ["gallery", "certifications", "skills"];
   document.querySelectorAll("main section").forEach(s => {
+    if (slides.includes(s.id)) return;
     let lead = [s.querySelector(":scope > h2")];
     s.querySelectorAll(":scope > div > *").forEach(n => {
       if (n.matches("h3, p")) return lead.push(n); // a heading or introduction stays with what follows it
@@ -44,9 +47,22 @@ const reveal = () => {
     });
     if (lead.length) groups.push(lead);
   });
-  const foot = [...document.getElementById("contact").children], w = foot.findIndex(n => n.id === "wall");
-  groups.push(...[foot.slice(0, w), foot.slice(w, w + 1), foot.slice(w + 1)].filter(g => g.length));
-  groups.flat().forEach(n => { if (n.id !== "wall") n.classList.add("reveal"); }); // the drawing wall stays clear so people can draw
+  groups.flat().forEach(n => n.classList.add("reveal"));
+
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(entries => {
+      entries.filter(x => x.isIntersecting).forEach((x, i) => {
+        x.target.style.transitionDelay = Math.min(i, 5) * 150 + "ms";
+        x.target.classList.add("in");
+        seen.unobserve(x.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    const picked = slides.map(id => `#${id} > h2, #${id} > div > *:not(.certs)`).join();
+    document.querySelectorAll(picked + ", #certifications .cert, #contact > *").forEach(n => {
+      n.classList.add("slide");
+      seen.observe(n);
+    });
+  }
 
   const rule = document.body.appendChild(el("div", "", "rule"));
   let current = null, queued = false;
@@ -65,7 +81,7 @@ const reveal = () => {
     }
     // No line beside the opening, the timeline (it has its own) or the drawing wall.
     const first = current[0].getBoundingClientRect(), last = current[current.length - 1].getBoundingClientRect();
-    rule.hidden = current === groups[0] || current.some(n => n.id === "wall" || n.closest(".track"));
+    rule.hidden = current === groups[0] || current.some(n => n.closest(".track"));
     rule.style.top = first.top + scrollY + "px";
     rule.style.height = last.bottom - first.top + "px";
     rule.style.left = Math.max(first.left - 16, 4) + "px";
