@@ -205,10 +205,30 @@ function follow() {
 const themeButton = document.getElementById("theme"), root = document.documentElement;
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 const label = () => themeButton.setAttribute("aria-pressed", isDark());
+// Light spreads out from the button when you switch it on, and draws back into it when you switch it off.
 themeButton.onclick = () => {
-  root.dataset.theme = isDark() ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-  label();
+  const toDark = !isDark();
+  const flip = () => {
+    root.dataset.theme = toDark ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+    label();
+  };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+  const r = themeButton.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const circle = size => `circle(${size}px at ${x}px ${y}px)`;
+  root.classList.add("switching");
+  root.classList.toggle("lights-off", toDark);
+  const change = document.startViewTransition(flip);
+  let spread;
+  change.ready.then(() => spread = root.animate(
+    { clipPath: toDark ? [circle(reach), circle(0)] : [circle(0), circle(reach)] },
+    { duration: 800, easing: "ease-in-out", fill: "forwards", pseudoElement: `::view-transition-${toDark ? "old" : "new"}(root)` }
+  )).catch(() => {});
+  change.finished.finally(() => {
+    spread?.cancel(); // otherwise the held circle clips the next switch
+    root.classList.remove("switching", "lights-off");
+  });
 };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
 label();

@@ -170,3 +170,26 @@ footer .thanks{font-size:1.3rem;margin-top:88px}
 .slide{opacity:0;transform:translateY(64px);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.22,.61,.36,1)}
 .slide.in{opacity:1;transform:none}
 @media print{.reveal,.slide{opacity:1;transform:none}.rule{display:none}}
+
+
+/* Theme button: moon by day, sun by night. */
+#theme .sun,#theme[aria-pressed="true"] .moon{display:none}
+#theme[aria-pressed="true"] .sun{display:inline}
+.switching::view-transition-old(root),.switching::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.lights-off::view-transition-old(root){z-index:2}
+html{background:var(--ivory)}
+
+/* Room between the menu bar and the welcome. */
+header{padding-top:192px}
+
+/* Phones: the word "Menu" becomes a hamburger, which turns into a cross while the list is open. */
+.burger{display:none}
+@media (max-width:600px){
+  #menu{min-width:44px;width:44px;padding:0;display:grid;place-items:center}
+  #menu .word{display:none}
+  .burger{display:grid;gap:5px;width:20px}
+  .burger i{display:block;height:1px;background:var(--ink);transition:transform .3s,opacity .2s}
+  #menu[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  #menu[aria-expanded="true"] i:nth-child(2){opacity:0}
+  #menu[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
