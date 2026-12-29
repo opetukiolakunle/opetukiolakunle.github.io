@@ -118,11 +118,28 @@ const thumbnail = (path, thumb, alt) => {
     site.story = site.story.filter(x => x.text);
     beyond = beyond.filter(x => x.text || x.image);
 
-    const hero = el("h1");
-    hero.append("I\u2019m " + site.name + ". An ", el("strong", "Agricultural and Environmental Engineer"), " with interests in research, systems and technology.");
-    document.getElementById("top").append(...[
-      photo(site.portrait, site.name, "portrait"), hero,
-      site.opening && el("p", site.opening, "opening"), link("#about", "About me")].filter(Boolean));
+    // Hero: the name large in the top corner, one small sentence in the opposite one.
+    const hero = el("h1", "", "name"), fit = el("span", "", "fit");
+    const [first, ...rest] = site.name.split(" ");
+    fit.append(el("span", first), " ", el("span", rest.join(" ")));
+    hero.append(fit);
+    const statement = el("p", "", "statement");
+    statement.append("An ", el("strong", "Agricultural and Environmental Engineer"), " with interests in research, systems and technology.");
+    const top = document.getElementById("top");
+    top.append(hero, statement);
+    // Phones: the name fills the width. Wider screens: about two thirds, limited by the screen's height.
+    const size = () => {
+      const style = getComputedStyle(top), room = top.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const wide = matchMedia("(min-width: 760px)").matches;
+      hero.style.fontSize = "100px";
+      let px = 100 * (wide ? room * 0.62 : room) / fit.getBoundingClientRect().width;
+      if (wide) px = Math.min(px, innerHeight * 0.3);
+      hero.style.fontSize = Math.floor(px * 10) / 10 + "px";
+    };
+    size();
+    document.fonts.ready.then(size);
+    document.fonts.load('300 1em Spectral').then(size, () => {});
+    addEventListener("resize", size);
 
     const row = (label, text) => box("div", "row", el("div", label, "label"), box("div", "", ...text.split("\n\n").map(t => { const p = el("p"); p.append(...t.split("*").map((part, i) => i % 2 ? el("em", part) : part)); return p; })));
     slot("about").append(...site.story.map(x => row(x.label, x.text)));
@@ -194,7 +211,9 @@ function follow() {
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = parts.at(-1);
     index.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + current.id));
-    document.getElementById("where").textContent = index.querySelector("[aria-current]")?.textContent || "";
+    const here = index.querySelector("[aria-current]")?.textContent || "";
+    document.getElementById("where").textContent = here === "Hi" ? "" : here;
+    document.querySelector(".bar").classList.toggle("at-top", scrollY < 40);
   };
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);

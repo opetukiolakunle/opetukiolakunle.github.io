@@ -161,7 +161,7 @@ footer .thanks{font-size:1.3rem;margin-top:88px}
 #wall>h3{margin-bottom:24px}
 
 /* Reading focus: faint until it is the block you are reading. */
-.reveal{opacity:.28;transition:opacity .6s ease}
+.reveal{opacity:.55;transition:opacity .6s ease}
 .reveal.in,.reveal:focus-within{opacity:1}
 .rule{position:absolute;width:1px;background:var(--deep);pointer-events:none;animation:appear .6s ease}
 .rule[hidden]{display:none}
@@ -193,3 +193,18 @@ header{padding-top:192px}
   #menu[aria-expanded="true"] i:nth-child(2){opacity:0}
   #menu[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 }
+
+/* Hero: split corners. The bar stays out of the way until you scroll. */
+.bar.at-top{background:transparent;border-color:transparent}
+#where{margin-right:auto}
+header{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:64px;padding:104px 28px 64px;margin:0}
+header h1.name{max-width:none;margin:0;font-weight:300;line-height:.95;letter-spacing:-.03em}
+.name .fit{display:inline-block;white-space:nowrap;padding-bottom:.1em}
+.name .fit span{display:block}
+.statement{align-self:flex-end;text-align:right;margin:0;max-width:260px;font-size:1.1rem;line-height:1.65}
+.statement strong{font-weight:400;font-style:italic;color:var(--deep)}
+@media (min-width:760px){
+  header{padding:104px 4vw 56px}
+  .statement{max-width:340px;font-size:1.15rem}
+}
+.statement{text-wrap:balance}
