@@ -208,3 +208,7 @@ header h1.name{max-width:none;margin:0;font-weight:300;line-height:.95;letter-sp
   .statement{max-width:340px;font-size:1.15rem}
 }
 .statement{text-wrap:balance}
+
+/* Signature: written by hand, so it does not slide with the rest of the footer. */
+.sign.written svg{display:block;width:min(230px,70%);height:auto;fill:currentColor;overflow:visible}
+@media print{.sign.written svg>g{mask:none}}
