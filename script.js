@@ -215,7 +215,7 @@ const thumbnail = (path, thumb, alt) => {
 
     const foot = document.getElementById("contact");
     const line = (label, href) => href && link(href, label);
-    foot.append(el("h2", "Write to me."), ...(site.contact_intro || "").split("\n\n").map(t => el("p", t)),
+    foot.append(el("h2", "Get in touch."), ...(site.contact_intro || "").split("\n\n").map(t => el("p", t)),
       box("div", "links", line(site.email, site.email && "mailto:" + site.email),
         line(site.linkedin && site.linkedin.replace(/^https?:\/\/(www\.)?/, ""), site.linkedin), line(site.x && site.x.replace(/^https?:\/\/(www\.)?/, ""), site.x), line("View my CV", site.cv && src(site.cv))),
       document.getElementById("wall"),
